@@ -1,0 +1,46 @@
+{{ block title }}{{ if practica }}Ronda de práctica {{ ronda }}{{ else }}Ronda {{ ronda }}{{ endif }}{{ endblock }}
+{{ block content }}
+<p>Coloca las 10 barras en su punto central (<b>50</b>). Cuando todas estén en 50, podrás continuar
+y recibirás tu renta de 1.000 ECU.</p>
+
+<style>
+  .fila { display: flex; align-items: center; gap: 1rem; margin: .6rem 0; }
+  .fila input[type=range] { flex: 1; max-width: 420px; }
+  .valor { width: 3.5rem; font-variant-numeric: tabular-nums; }
+  .ok { color: #1a7f37; font-weight: 600; }
+</style>
+
+{{ for item in deslizadores }}
+<div class="fila">
+  <span>Barra {{ item.0 }}</span>
+  <input type="range" min="0" max="100" step="1" value="{{ item.1 }}" class="deslizador">
+  <span class="valor">{{ item.1 }}</span>
+</div>
+{{ endfor }}
+
+<input type="hidden" name="tiempo_tarea" id="id_tiempo_tarea">
+<p id="estado" class="mt-3"></p>
+<button class="otree-btn-next btn btn-primary" id="siguiente" disabled>Siguiente</button>
+
+<script>
+  const inicio = Date.now();
+  const barras = document.querySelectorAll('.deslizador');
+  const boton = document.getElementById('siguiente');
+  const estado = document.getElementById('estado');
+  function comprobar() {
+    let bien = 0;
+    barras.forEach(b => {
+      const v = parseInt(b.value);
+      const etiqueta = b.nextElementSibling;
+      etiqueta.textContent = v;
+      etiqueta.classList.toggle('ok', v === 50);
+      if (v === 50) bien++;
+    });
+    estado.textContent = `Barras colocadas: ${bien} de ${barras.length}`;
+    boton.disabled = bien !== barras.length;
+    document.getElementById('id_tiempo_tarea').value = ((Date.now() - inicio) / 1000).toFixed(1);
+  }
+  barras.forEach(b => b.addEventListener('input', comprobar));
+  comprobar();
+</script>
+{{ endblock }}

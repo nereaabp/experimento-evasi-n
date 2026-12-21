@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: experimento-evasion-fiscal
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: otree prodserver1of2
+    envVars:
+      - key: OTREE_PRODUCTION
+        value: "1"
+      - key: OTREE_AUTH_LEVEL
+        value: DEMO
+      - key: OTREE_ADMIN_PASSWORD
+        generateValue: true

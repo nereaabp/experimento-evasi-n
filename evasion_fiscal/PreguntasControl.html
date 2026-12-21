@@ -1,0 +1,11 @@
+{{ block title }}Preguntas de comprobación{{ endblock }}
+{{ block content }}
+<p>Antes de empezar, responde estas preguntas para comprobar que has entendido las instrucciones.
+No hace falta calculadora. Si fallas alguna, verás una explicación y podrás volver a responder.</p>
+{{ formfields }}
+{{ next_button }}
+<details class="mt-4">
+  <summary>Ver las instrucciones</summary>
+  {{ include_sibling 'instrucciones_texto.html' }}
+</details>
+{{ endblock }}

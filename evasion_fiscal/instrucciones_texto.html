@@ -1,0 +1,52 @@
+<div class="instrucciones">
+<h5>Bienvenida</h5>
+<p>Gracias por participar. Vas a tomar parte en un experimento sobre toma de decisiones. Lo que cobres al final
+depende de tus decisiones y del azar, y se paga en efectivo y en privado. Tus decisiones son anónimas.</p>
+<p>Durante el experimento no puedes hablar con nadie, usar el móvil ni mirar la pantalla de los demás. Si tienes
+alguna duda, levanta la mano y te atenderemos en tu puesto.</p>
+
+<h5>Tu renta</h5>
+<p>El experimento tiene varias rondas. En cada una de ellas ganarás <b>1.000 ECU</b> de renta tras completar una tarea
+sencilla que consiste en colocar 10 barras deslizantes en su punto central. Las ECU son unidades monetarias
+experimentales que al final del experimento se cambian por euros.</p>
+
+<h5>Tu declaración y el impuesto</h5>
+<p>Una vez ganes la renta, tienes que declararla. Puedes declarar cualquier cantidad entre 0 y 1.000 ECU.
+Pagarás un impuesto del <b>30%</b> sobre la renta que declares. Por ejemplo:</p>
+<ul>
+  <li>Si declaras 1.000 ECU pagas 300</li>
+  <li>Si declaras 600 ECU pagas 180</li>
+  <li>Si no declaras nada, no pagas nada</li>
+</ul>
+
+<h5>La inspección</h5>
+<p>Tras tu declaración, el ordenador elegirá aleatoriamente si eres inspeccionado o no. En cada ronda, la
+probabilidad de inspección es del <b>{{ p_pct }}%</b>. Es la misma en todas las rondas y para todos los
+participantes, y no depende de lo que declares ni de lo que hayas hecho en las rondas anteriores.</p>
+<ul>
+  <li>Si te inspeccionan y has declarado toda tu renta, no pasa nada.</li>
+  <li>Si te inspeccionan y has declarado menos de lo que ganaste, tendrás que pagar el impuesto que dejaste de
+  pagar y, además, una multa de <b>{{ f_txt }} veces</b> ese impuesto.</li>
+</ul>
+<p><i>Ejemplo:</i> ganas 1.000 ECU y declaras 600, así que pagas 180 de impuesto. Si no te inspeccionan, te quedas con
+820 ECU. Si te inspeccionan, se descubre que dejaste de declarar 400 ECU (dejaste de pagar 120 ECU de impuesto).
+Tendrás que pagar esos 120 ECU y, además, una multa de {{ multa_ejemplo }} ECU. Al final te quedas con
+{{ queda_ejemplo }} ECU. Si declaras todo, te quedas siempre con 700, haya inspección o no.</p>
+<p>Las inspecciones se realizan con la probabilidad indicada y las multas se aplican. No obstante, no sabrás si te
+han inspeccionado ni cuánto has ganado en cada ronda hasta que termine el experimento. Cuando termine, verás el
+resultado de cada ronda y cuál se ha elegido al azar para tu pago.</p>
+
+<h5>Cómo se te paga</h5>
+<p>Al final del experimento, el ordenador elegirá una ronda al azar. Solo se paga esa ronda: lo que obtengas en las
+demás rondas no cuenta para el pago. A lo que hayas obtenido en la ronda elegida se le suman <b>2.600 ECU</b>.
+Todas las rondas tienen la misma probabilidad de ser elegidas, así que te conviene tomar cada decisión como si
+fuera la que se paga. El cambio es 200 ECU = 1€. Además, recibirás 3€ por participar.</p>
+<p><i>Ejemplo:</i> si en la ronda elegida obtienes 700 ECU, cobrarás (700 + 2.600) / 200 = 16,50€, más 3€: 19,50€ en
+total. Aunque en la ronda elegida tengas ganancias negativas, los 2.600 ECU las cubren, por lo que nunca cobrarás
+menos de los 3€ por participar.</p>
+
+<h5>Antes de empezar</h5>
+<p>Antes de empezar con las rondas que se pagan, responderás a unas preguntas para comprobar que has entendido bien
+las instrucciones y jugarás dos rondas de práctica que no cuentan para el pago. En la segunda ronda de práctica
+verás un ejemplo de inspección. Si tienes alguna duda, levanta ahora la mano.</p>
+</div>

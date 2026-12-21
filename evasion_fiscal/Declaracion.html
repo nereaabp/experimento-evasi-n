@@ -1,0 +1,31 @@
+{{ block title }}{{ if practica }}Ronda de práctica {{ ronda }}{{ else }}Ronda {{ ronda }}{{ endif }}{{ endblock }}
+{{ block content }}
+<p>Has ganado <b>1.000 ECU</b> en esta ronda. Ahora tienes que declarar tu renta.</p>
+<ul>
+  <li>Impuesto: 30% de la renta que declares.</li>
+  <li>Probabilidad de inspección: <b>{{ p_pct }}%</b>.</li>
+  <li>Si te inspeccionan y has declarado menos de lo que ganaste: pagas el impuesto que dejaste de pagar y,
+  además, una multa de <b>{{ f_txt }} veces</b> ese impuesto.</li>
+</ul>
+
+{{ formfields }}
+<p id="impuesto" class="text-muted"></p>
+{{ next_button }}
+
+<details class="mt-4">
+  <summary>Ver las instrucciones</summary>
+  {{ include_sibling 'instrucciones_texto.html' }}
+</details>
+
+<script>
+  const campo = document.getElementById('id_declarado');
+  const texto = document.getElementById('impuesto');
+  function actualizar() {
+    const x = parseInt(campo.value);
+    if (isNaN(x) || x < 0 || x > 1000) { texto.textContent = ''; return; }
+    const imp = (0.3 * x).toLocaleString('es-ES', {maximumFractionDigits: 1});
+    texto.textContent = `Si declaras ${x.toLocaleString('es-ES')} ECU, pagas ${imp} ECU de impuesto.`;
+  }
+  campo.addEventListener('input', actualizar);
+</script>
+{{ endblock }}

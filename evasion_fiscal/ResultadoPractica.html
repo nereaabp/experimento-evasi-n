@@ -1,0 +1,26 @@
+{{ block title }}Resultado de la ronda de práctica {{ player.round_number }}{{ endblock }}
+{{ block content }}
+<p>En las rondas de práctica te mostramos qué ocurre para que entiendas el funcionamiento.
+<b>En las rondas del experimento no verás el resultado hasta el final.</b></p>
+
+{{ if player.inspeccionado }}
+<div class="alert alert-warning">En esta ronda de práctica <b>te han inspeccionado</b> (ejemplo de inspección).</div>
+{{ else }}
+<div class="alert alert-info">En esta ronda de práctica <b>no te han inspeccionado</b>.</div>
+{{ endif }}
+
+<table class="table" style="max-width: 520px">
+  <tr><td>Renta ganada</td><td class="text-end">{{ renta }} ECU</td></tr>
+  <tr><td>Renta declarada</td><td class="text-end">{{ declarado }} ECU</td></tr>
+  <tr><td>Impuesto pagado (30% de lo declarado)</td><td class="text-end">−{{ impuesto }} ECU</td></tr>
+  {{ if player.inspeccionado }}
+  {{ if declaro_todo }}
+  <tr><td colspan="2">Has declarado toda tu renta: la inspección no te cuesta nada.</td></tr>
+  {{ else }}
+  <tr><td>Impuesto no pagado ({{ evadido }} ECU) más multa</td><td class="text-end">−{{ multa }} ECU</td></tr>
+  {{ endif }}
+  {{ endif }}
+  <tr class="fw-bold"><td>Ganancia de la ronda</td><td class="text-end">{{ ganancia }} ECU</td></tr>
+</table>
+{{ next_button }}
+{{ endblock }}
