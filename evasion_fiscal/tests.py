@@ -8,6 +8,9 @@ from . import *
 class PlayerBot(Bot):
     def play_round(self):
         cfg = self.session.config
+        ultima = C.RONDAS_PRACTICA + cfg.get('rondas_pagadas', C.RONDAS_PAGADAS)
+        if self.round_number > ultima:
+            return
         if self.round_number == 1:
             yield Instrucciones
             correctas = dict(
@@ -34,7 +37,7 @@ class PlayerBot(Bot):
             yield ResultadoPractica
         if self.round_number == C.RONDAS_PRACTICA:
             yield EmpiezaExperimento
-        if self.round_number == C.NUM_ROUNDS:
+        if self.round_number == ultima:
             yield CuestionarioRiesgo, dict(riesgo=5)
             yield CuestionarioLoterias, dict(lot1=True, lot2=True, lot3=True, lot4=False, lot5=False, lot6=False)
             expect(self.player.loterias_rechazadas, 3)

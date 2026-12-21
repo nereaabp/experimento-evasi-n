@@ -121,6 +121,14 @@ class Player(BasePlayer):
 
 # ----------------------------------------------------------------- funciones auxiliares
 
+def ultima_ronda(player: Player):
+    return C.RONDAS_PRACTICA + player.session.config.get('rondas_pagadas', C.RONDAS_PAGADAS)
+
+
+def en_juego(player: Player):
+    return player.round_number <= ultima_ronda(player)
+
+
 def es_practica(player: Player):
     return player.round_number <= C.RONDAS_PRACTICA
 
@@ -235,6 +243,10 @@ class Tarea(Page):
     form_fields = ['tiempo_tarea']
 
     @staticmethod
+    def is_displayed(player: Player):
+        return en_juego(player)
+
+    @staticmethod
     def vars_for_template(player: Player):
         rnd = random.Random(f'{player.participant.code}-{player.round_number}')
         iniciales = [rnd.choice([v for v in range(0, 101) if abs(v - 50) > 15]) for _ in range(C.NUM_DESLIZADORES)]
@@ -242,12 +254,17 @@ class Tarea(Page):
             practica=es_practica(player),
             ronda=player.round_number if es_practica(player) else ronda_mostrada(player),
             deslizadores=list(enumerate(iniciales, start=1)),
+            demo_rapida=player.session.config.get('demo_rapida', False),
         )
 
 
 class Declaracion(Page):
     form_model = 'player'
     form_fields = ['declarado']
+
+    @staticmethod
+    def is_displayed(player: Player):
+        return en_juego(player)
 
     @staticmethod
     def vars_for_template(player: Player):
@@ -298,7 +315,7 @@ class CuestionarioRiesgo(Page):
 
     @staticmethod
     def is_displayed(player: Player):
-        return player.round_number == C.NUM_ROUNDS
+        return player.round_number == ultima_ronda(player)
 
 
 class CuestionarioLoterias(Page):
@@ -307,7 +324,7 @@ class CuestionarioLoterias(Page):
 
     @staticmethod
     def is_displayed(player: Player):
-        return player.round_number == C.NUM_ROUNDS
+        return player.round_number == ultima_ronda(player)
 
     @staticmethod
     def before_next_page(player: Player, timeout_happened):
@@ -321,12 +338,12 @@ class CuestionarioDatos(Page):
 
     @staticmethod
     def is_displayed(player: Player):
-        return player.round_number == C.NUM_ROUNDS
+        return player.round_number == ultima_ronda(player)
 
     @staticmethod
     def before_next_page(player: Player, timeout_happened):
         # Se elige al azar una de las 20 rondas pagadas.
-        pagadas = player.in_rounds(C.RONDAS_PRACTICA + 1, C.NUM_ROUNDS)
+        pagadas = player.in_rounds(C.RONDAS_PRACTICA + 1, ultima_ronda(player))
         elegida = random.choice(pagadas)
         player.ronda_pagada = elegida.round_number - C.RONDAS_PRACTICA
         elegida.payoff = elegida.ganancia + C.DOTACION
@@ -335,11 +352,11 @@ class CuestionarioDatos(Page):
 class Resultados(Page):
     @staticmethod
     def is_displayed(player: Player):
-        return player.round_number == C.NUM_ROUNDS
+        return player.round_number == ultima_ronda(player)
 
     @staticmethod
     def vars_for_template(player: Player):
-        pagadas = player.in_rounds(C.RONDAS_PRACTICA + 1, C.NUM_ROUNDS)
+        pagadas = player.in_rounds(C.RONDAS_PRACTICA + 1, ultima_ronda(player))
         filas = [
             dict(
                 ronda=p.round_number - C.RONDAS_PRACTICA,
@@ -355,6 +372,7 @@ class Resultados(Page):
         total = euros_ronda + player.session.config['participation_fee']
         return dict(
             filas=filas,
+            num_rondas=len(pagadas),
             ganancia_elegida=fmt(elegida.ganancia),
             suma=fmt(elegida.ganancia + C.DOTACION),
             euros_ronda=f'{euros_ronda:.2f}'.replace('.', ','),
